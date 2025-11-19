@@ -36,3 +36,29 @@ SELECT
     DISTINCT release_year
 FROM
     film;
+
+-- Select the title and length of films whose length is greater than 120 minutes and whose rental rate is $4.99.
+SELECT
+    title,
+    length,
+    rental_rate
+FROM film
+WHERE length > 120 AND rental_rate = 4.99;
+
+-- Select the title, length, and rating of films whose rating is 'G' or whose length is less than 50 minutes.
+SELECT
+    title,
+    length,
+    rating
+FROM film
+WHERE rating = 'G' OR length < 50;
+
+-- Select the last_name and first_name of all actors, ordering first by last_name in ascending order (ASC), and then by first_name in descending order (DESC) for actors with the same last_name.
+SELECT 
+    last_name, 
+    first_name
+FROM 
+    actor
+ORDER BY 
+    last_name ASC, 
+    first_name DESC;
