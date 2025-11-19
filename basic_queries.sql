@@ -97,4 +97,14 @@ FROM
 WHERE
     rating != 'NC-17';
 
-LIMIT 5;
+-- Select all information about movies whose duration is longer than 100 minutes. Order the results first by release_year in ascending order, and then by title in ascending order.
+SELECT
+    * -- تمام اطلاعات
+FROM
+    film
+WHERE
+    length > 100
+ORDER BY 
+    release_year ASC,
+    title ASC;
+
