@@ -73,10 +73,28 @@ WHERE replacement_cost BETWEEN 19.99 AND 24.99
 ORDER BY replacement_cost DESC;
 
 -- Select the first film that has a rating of 'PG-13' or a rental_duration of 7 days, and display only its title and rating.
-
 SELECT
     title,
     rating
 FROM film
 WHERE rating = 'PG-13' OR rental_duration = '7'
+
+-- Select the (first) film with the longest length. Display its title and length.
+SELECT
+    title,
+    length
+FROM
+    film
+ORDER BY
+    length DESC
+LIMIT 1;
+
+-- Select all distinct release years for films whose rating is not 'NC-17'.
+SELECT
+    DISTINCT release_year
+FROM
+    film
+WHERE
+    rating != 'NC-17';
+
 LIMIT 5;
