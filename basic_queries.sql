@@ -108,3 +108,41 @@ ORDER BY
     release_year ASC,
     title ASC;
 
+-- Select the titles of films whose rating is 'R' and whose rental duration is more than 5 days or whose rental rate is less than $1.00.
+SELECT
+    title,
+    rating,
+    rental_duration,
+    rental_rate
+FROM
+    film
+WHERE
+    rating = 'R' AND (rental_duration > 5 OR rental_rate < 1.00);
+
+-- Select 10 distinct movie titles whose release year is 2006.
+SELECT
+    DISTINCT title
+FROM film
+WHERE release_year = '2006'
+LIMIT 10;
+
+-- Select the last_name and first_name of actors whose actor_id is less than 10. Order the results first by last_name in descending order (DESC), then by first_name in descending order (DESC).
+SELECT
+    first_name,
+    last_name
+FROM
+    actor
+WHERE actor_id < 10
+ORDER BY
+    last_name DESC,
+    first_name DESC;
+
+-- Select the first 20 rows from the film table where the replacement cost is greater than $20.00. Display all columns.
+SELECT 
+    *
+FROM 
+    film
+WHERE 
+    replacement_cost > 20.00
+LIMIT 
+    20;
