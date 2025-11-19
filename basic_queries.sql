@@ -54,6 +54,7 @@ FROM film
 WHERE rating = 'G' OR length < 50;
 
 -- Select the last_name and first_name of all actors, ordering first by last_name in ascending order (ASC), and then by first_name in descending order (DESC) for actors with the same last_name.
+-- NOTE: If two or more actors have the same last name, their order is determined by their first names in descending alphabetical order (Z to A).
 SELECT 
     last_name, 
     first_name
@@ -62,3 +63,20 @@ FROM
 ORDER BY 
     last_name ASC, 
     first_name DESC;
+
+-- Select the title and replacement_cost of films whose replacement cost is between $19.99 and $24.99, and order the results by replacement_cost in descending order (DESC).
+SELECT
+    title,
+    replacement_cost
+FROM film
+WHERE replacement_cost BETWEEN 19.99 AND 24.99
+ORDER BY replacement_cost DESC;
+
+-- Select the first film that has a rating of 'PG-13' or a rental_duration of 7 days, and display only its title and rating.
+
+SELECT
+    title,
+    rating
+FROM film
+WHERE rating = 'PG-13' OR rental_duration = '7'
+LIMIT 5;
