@@ -97,7 +97,42 @@ HAVING
     AVG(length) > 115;
 
 -- Find release years in which fewer than 50 films were released.
+SELECT
+    release_year,
+    COUNT(film_id) AS number_of_films
+FROM film
+GROUP BY
+    release_year
+HAVING
+    COUNT(film_id) < 50;
 
 -- Find ratings where the total replacement cost of films in that group is less than $6,000.
+SELECT
+    rating,
+    SUM(replacement_cost) AS total_replacement_cost
+FROM film
+GROUP BY
+    rating
+HAVING
+    SUM(replacement_cost) < 6000;
 
 -- Find rental durations where at least one film has a rental rate of $4.99 in that group. (This question does not require a specific aggregate function in HAVING, but for practice, it is better to use one.)
+SELECT
+    rental_duration,
+    COUNT(film_id) AS number_of_films
+FROM film
+WHERE
+    rental_rate = 4.99
+GROUP BY
+    rental_duration;
+-- OR
+SELECT
+    rental_duration,
+    COUNT(film_id) AS number_of_films
+FROM film
+WHERE
+    rental_rate = 4.99
+GROUP BY
+    rental_duration
+HAVING
+    SUM(film_id) >= 1;
