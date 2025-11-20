@@ -197,3 +197,12 @@ ORDER BY
     number_of_films ASC;
 
 -- 21) Find ratings where the number of films (only films with a duration greater than 60 minutes) exceeds 150.
+SELECT
+    rating,
+    COUNT(film_id) AS number_of_films
+FROM film
+WHERE length > 60
+GROUP BY
+    rating
+HAVING
+   COUNT(film_id) > 150;
