@@ -135,4 +135,16 @@ WHERE
 GROUP BY
     rental_duration
 HAVING
-    SUM(film_id) >= 1;
+    COUNT(film_id) >= 1;
+
+-- Find the rental durations during which the number of films with a rental rate of $4.99 exceeds 70.
+SELECT
+    rental_duration,
+    COUNT(film_id) AS number_of_films
+FROM film
+WHERE
+    rental_rate = 4.99
+GROUP BY
+    rental_duration
+HAVING
+    COUNT(film_id) > 70;
