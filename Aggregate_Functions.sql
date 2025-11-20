@@ -1,0 +1,64 @@
+-- How many films are there in total in the film table?
+SELECT
+    COUNT(*)
+FROM
+    film;
+
+-- What is the average length of all films?
+SELECT
+    AVG(length)
+FROM
+    film;
+
+-- What is the highest replacement cost among all films?
+SELECT
+    MAX(replacement_cost)
+FROM
+    film;
+
+-- What is the shortest rental duration (in days) among all films?
+SELECT
+    MIN(rental_duration)
+FROM
+    film;
+
+-- What is the total replacement cost of all films in the film table?
+SELECT
+    SUM(replacement_cost)
+FROM
+    film;
+
+-- Group and display the number of movies according to each rating.
+SELECT
+    rating,
+    COUNT(film_id) AS TotalRating
+FROM film
+GROUP BY
+    rating;
+
+-- Calculate the average length of films for each release year. For each rating, find the most expensive film by calculating the highest replacement cost.
+SELECT
+    release_year,
+    AVG(length) AS AverageLength
+FROM
+    film
+GROUP BY
+    release_year;
+
+-- Calculate the highest replacement cost for each score (rating).
+SELECT
+    rating,
+    MAX(replacement_cost) AS MaximumReplacementCost
+FROM
+    film
+GROUP BY
+    rating;
+
+-- Group and display the minimum rental rate (rental_rate) by each rental duration (rental_duration).
+SELECT
+    rental_duration,
+    MIN(rental_rate) AS MinRentalRate
+FROM
+    film
+GROUP BY
+    rental_duration;
