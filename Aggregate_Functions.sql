@@ -62,3 +62,14 @@ FROM
     film
 GROUP BY
     rental_duration;
+
+-- Count the number of actors who have the same last name.
+SELECT
+    last_name,
+    COUNT(last_name) AS NumberOfActors
+FROM
+    actor
+GROUP by
+    last_name
+ORDER BY
+    last_name DESC;
