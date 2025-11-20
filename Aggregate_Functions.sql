@@ -148,3 +148,23 @@ GROUP BY
     rental_duration
 HAVING
     COUNT(film_id) > 70;
+
+-- Find ratings where there are more than 100 films with a duration of less than 120 minutes.
+SELECT
+    rating,
+    COUNT(film_id) AS number_of_films
+FROM film
+WHERE
+    length < 120
+GROUP BY
+    rating
+HAVING
+    COUNT(film_id) > 100;
+
+-- Select ratings where the average rental rate is greater than $3.50. Order the results by average in descending order (DESC).
+
+-- Find rental durations where the maximum film length exceeds 180 minutes and the average film length is less than 125 minutes.
+
+-- Find release years where the number of films exceeds 70. Order the results by the number of films in ascending order (ASC).
+
+-- Find ratings where the number of films (only films with a duration greater than 60 minutes) exceeds 150.
