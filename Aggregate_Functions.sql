@@ -73,3 +73,31 @@ GROUP by
     last_name
 ORDER BY
     last_name DESC;
+
+-- Find ratings that have more than 200 films in that group. (Note: Use COUNT and HAVING.)
+SELECT
+    rating,
+    COUNT(film_id) AS number_of_films
+FROM
+    film
+GROUP BY
+    rating
+HAVING
+    COUNT(film_id) > 200;
+
+-- Find rental durations where the average length of films in that group exceeds 115 minutes.
+SELECT
+    rental_duration,
+    AVG(length) AS average_length
+FROM
+    film
+GROUP BY
+    rental_duration
+HAVING
+    AVG(length) > 115;
+
+-- Find release years in which fewer than 50 films were released.
+
+-- Find ratings where the total replacement cost of films in that group is less than $6,000.
+
+-- Find rental durations where at least one film has a rental rate of $4.99 in that group. (This question does not require a specific aggregate function in HAVING, but for practice, it is better to use one.)
