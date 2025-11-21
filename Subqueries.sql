@@ -45,7 +45,7 @@ FROM
     film
 WHERE rental_rate = (SELECT MAX(rental_rate) FROM film);
 
--- 4) Find all information about actors whose actor_id does not exist in the film_actor table. (Use the NOT IN operator.)
+-- 4) Find all information about actors whose actor_id does not exist in the film_actor table.
 SELECT
     actor_id,
     first_name,
@@ -54,7 +54,7 @@ FROM
     actor
 WHERE actor_id NOT IN (SELECT actor_id FROM film_actor);
 
--- 5) Find the first_name and last_name of actors whose actor_id exists in the film_actor table. (Use the IN operator.)
+-- 5) Find the first_name and last_name of actors whose actor_id exists in the film_actor table.
 SELECT
     first_name,
     last_name
@@ -62,7 +62,7 @@ FROM
     actor
 WHERE actor_id IN (SELECT actor_id FROM film_actor);
 
--- 6) Find the titles of films whose length equals the shortest length among films with the same rating. (Note: You need a subquery with GROUP BY.)
+-- 6) Find the titles of films whose length equals the shortest length among films with the same rating.
 SELECT
     f1.title,
     f1.rating
@@ -77,3 +77,64 @@ WHERE
         WHERE
             f1.rating = f2.rating
         );
+
+-- 7) Select the title and rating of films whose length equals the shortest length within each rating group. (In other words: find the films that are the shortest in their respective rating groups.)
+ SELECT
+    title,
+    rating,
+    length
+FROM
+    film
+WHERE
+    length IN (
+        SELECT
+            MIN(f1.length)
+        FROM
+            film AS f1
+        GROUP BY
+            f1.rating
+        );
+
+-- 8) Find the titles of films whose rental rate is less than any rental rate of films with an 'R' rating.
+SELECT
+    title
+FROM
+    film
+WHERE
+    rental_rate < ANY (
+    SELECT 
+        rental_rate
+    FROM
+        film
+    WHERE 
+        rating = 'R'
+    );
+
+-- 9) Find the titles of films whose length is greater than the length of all films with a 'G' rating.
+SELECT
+    title
+FROM
+    film
+WHERE
+    length > ALL (
+    SELECT 
+        length
+    FROM
+        film
+    WHERE 
+        rating = 'G'
+    );
+
+-- 10) Select the titles of films for which at least one actor is recorded in the film_actor table.
+SELECT
+    title
+FROM
+    film AS f
+WHERE EXISTS (
+    SELECT
+        1
+    FROM
+        film_actor AS fa
+    WHERE
+        fa.film_id = f.film_id
+    );
