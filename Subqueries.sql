@@ -165,22 +165,41 @@ WHERE
 -- 13) Show the last names of all actors who have appeared in more than 40 films, along with the exact number of films they have acted in.
 SELECT
     A.last_name,
-    FA_Count.film_count  -- انتخاب ستون جدید حاوی تعداد فیلم‌ها
+    FA_Count.film_count
 FROM
     actor AS A
 JOIN
-    (  -- زیرکوئری که جدول مشتق شده را می‌سازد
+    (
         SELECT
             actor_id,
-            COUNT(film_id) AS film_count -- محاسبه تعداد فیلم‌ها برای هر بازیگر
+            COUNT(film_id) AS film_count
         FROM
             film_actor
         GROUP BY
             actor_id
         HAVING
-            COUNT(film_id) > 40 -- فیلتر کردن بازیگرانی که بیش از 40 فیلم دارند
+            COUNT(film_id) > 40
     ) AS fa_count
 ON
-    A.actor_id = fa_count.actor_id -- اتصال (Join) دو جدول بر اساس actor_id
+    A.actor_id = fa_count.actor_id
 ORDER BY
-    fa_count.film_count DESC; -- مرتب‌سازی بر اساس تعداد فیلم‌ها (اختیاری)
+    fa_count.film_count DESC;
+
+-- 14) Find the titles and lengths of movies whose length is greater than the average length of movies released in each year.
+SELECT
+    title,
+    length
+FROM
+    film
+WHERE
+    length > ALL (
+        SELECT
+            AVG(length) max_length_per_every_year
+        FROM
+            film
+        GROUP BY
+            release_year
+    );
+
+-- 15) Use a subquery to calculate the number of films for each actor. Then, in the outer query, display the last name and the number of films for the 10 actors who have acted in the most films.
+
