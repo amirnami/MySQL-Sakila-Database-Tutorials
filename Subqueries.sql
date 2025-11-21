@@ -138,3 +138,49 @@ WHERE EXISTS (
     WHERE
         fa.film_id = f.film_id
     );
+
+-- 11) Create the following table in a subquery: rental_rate and rating for all films. Then, in the main query, calculate the average rental_rate for all films present in that derived table.
+SELECT
+    AVG(T1.rental_rate) AS average_rental_rate
+FROM
+    (SELECT rental_rate, rating FROM film) AS T1;
+
+-- 12) (Without JOIN) Find the last names of actors who have appeared in more than 40 films. (Note: Count the number of films for each actor in the subquery, and filter in the main query.)
+SELECT
+    A.last_name
+FROM
+    actor AS A
+WHERE
+    A.actor_id IN (
+        SELECT
+            actor_id
+        FROM
+            film_actor
+        GROUP BY
+            actor_id
+        HAVING
+            COUNT(film_id) > 40
+    );
+
+-- 13) Show the last names of all actors who have appeared in more than 40 films, along with the exact number of films they have acted in.
+SELECT
+    A.last_name,
+    FA_Count.film_count  -- انتخاب ستون جدید حاوی تعداد فیلم‌ها
+FROM
+    actor AS A
+JOIN
+    (  -- زیرکوئری که جدول مشتق شده را می‌سازد
+        SELECT
+            actor_id,
+            COUNT(film_id) AS film_count -- محاسبه تعداد فیلم‌ها برای هر بازیگر
+        FROM
+            film_actor
+        GROUP BY
+            actor_id
+        HAVING
+            COUNT(film_id) > 40 -- فیلتر کردن بازیگرانی که بیش از 40 فیلم دارند
+    ) AS fa_count
+ON
+    A.actor_id = fa_count.actor_id -- اتصال (Join) دو جدول بر اساس actor_id
+ORDER BY
+    fa_count.film_count DESC; -- مرتب‌سازی بر اساس تعداد فیلم‌ها (اختیاری)
