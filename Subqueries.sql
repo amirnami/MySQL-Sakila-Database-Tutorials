@@ -337,9 +337,96 @@ INNER JOIN
     ) AS A_Count ON F.film_id = A_Count.film_id
     ORDER BY A_Count.number_of_actors;
 
--- 20) Find the last names of actors who have appeared in movies longer than 170 minutes. (Use a subquery for film_id.)
+-- 20) Find the first name and last names of actors who have appeared in movies longer than 170 minutes. (Use a subquery for film_id.)
+SELECT DISTINCT
+    A.first_name,
+    A.last_name
+FROM
+    actor AS A
+INNER JOIN
+    film_actor AS FA ON A.actor_id = FA.actor_id
+WHERE
+    FA.film_id IN ( -- زیرکوئری: شناسه‌های فیلم‌های طولانی را پیدا کن
+        SELECT
+            film_id
+        FROM
+            film
+        WHERE
+            length > 170
+    );
+-- OR
+SELECT
+    first_name,
+    last_name,
+    F.length
+FROM
+    actor AS A
+INNER JOIN
+    film_actor AS FA ON A.actor_id = FA.actor_id
+INNER JOIN
+    (
+        SELECT
+            film_id,
+            length
+        FROM
+            film
+        WHERE
+            length > 170
+    ) AS F
+ ORDER BY F.length DESC;
 
 -- 21) Find movie titles in which no actor with the last name 'SMITH' has appeared.
+SELECT
+    title
+FROM
+    film
+WHERE
+    film_id NOT IN
+        (
+            SELECT
+                FA.film_id
+            FROM
+                film_actor AS FA
+            INNER JOIN
+                actor AS A ON FA.actor_id = A.actor_id
+            WHERE
+                A.last_name = 'SMITH'
+        );
+-- OR
+SELECT
+    title
+FROM
+    film
+WHERE
+    film_id IN
+        (
+            SELECT
+                FA.film_id
+            FROM
+                film_actor AS FA
+            INNER JOIN
+                actor AS A ON FA.actor_id = A.actor_id
+            WHERE
+                A.last_name != 'SMITH'
+        );
+-- OR
+SELECT
+    F.title
+FROM
+    film AS F
+WHERE
+    NOT EXISTS
+        (
+            SELECT
+                1
+            FROM
+                film_actor AS FA
+            INNER JOIN
+                actor AS A ON FA.actor_id = A.actor_id
+            WHERE
+                FA.film_id = F.film_id  -- ارتباط زیرکوئری با کوئری بیرونی
+                AND A.last_name = 'SMITH'
+        );
 
 -- 22) Find the title of the movie that has the greatest number of actors. (Requires either LIMIT or MAX() in a subquery.)
 
