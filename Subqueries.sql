@@ -223,7 +223,7 @@ ORDER BY
     FA_Count.film_count DESC
 LIMIT 10;
 
--- Display the title of each film along with the total number of actors who appeared in that film, in a new column.
+-- 16) Display the title of each film along with the total number of actors who appeared in that film, in a new column.
 SELECT
     F.title,
     ActorCounts.total_actors
@@ -246,11 +246,51 @@ SELECT
     COUNT(FA.actor_id) AS total_actors
 FROM
     film AS F
-JOIN
+INNER JOIN
     film_actor AS FA ON F.film_id = FA.film_id
 GROUP BY
     F.film_id, F.title;
 
--- Show each actor's last name and the total number of films in which that actor has appeared.
+-- 17) Show each actor's first name and last name and the total number of films in which that actor has appeared.
+SELECT
+    A.first_name,
+    A.last_name,
+    FA_Count.film_count AS film_count
+FROM
+    actor AS A
+JOIN
+    (
+        SELECT
+            actor_id,
+            COUNT(film_id) AS film_count
+        FROM
+            film_actor
+        GROUP BY
+            actor_id
+    ) AS FA_COUNT
+    ON A.actor_id = FA_Count.actor_id;
+-- OR
+SELECT
+    A.first_name,
+    A.last_name,
+    COUNT(FA_Count.film_id) AS film_count
+FROM
+    actor AS A
+INNER JOIN
+    film_actor AS FA_Count ON A.actor_id = FA_Count.actor_id
+GROUP BY
+    A.first_name,
+    A.last_name;
 
 -- Display the title and rental rate of each film, and in a third column, include the average rental rate across all films (for comparison).
+SELECT
+    title,
+    rental_rate,
+    (
+        SELECT 
+            AVG(rental_rate) 
+        FROM 
+            film
+    ) AS overall_average_rental_rate
+FROM
+    film;
