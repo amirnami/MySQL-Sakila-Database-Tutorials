@@ -282,7 +282,7 @@ GROUP BY
     A.first_name,
     A.last_name;
 
--- Display the title and rental rate of each film, and in a third column, include the average rental rate across all films (for comparison).
+-- 18) Display the title and rental rate of each film, and in a third column, include the average rental rate across all films (for comparison).
 SELECT
     title,
     rental_rate,
