@@ -294,3 +294,53 @@ SELECT
     ) AS overall_average_rental_rate
 FROM
     film;
+
+-- 19) Find movie titles in which more than 20 actors have appeared. (Use a subquery in the FROM or WHERE clause.)
+SELECT
+    F.title,
+    (
+        SELECT
+            COUNT(FA.actor_id)
+        FROM
+            film_actor AS FA
+        WHERE
+            FA.film_id = F.film_id
+    ) AS number_of_actors
+FROM
+    film AS F
+WHERE
+    (
+        SELECT
+            COUNT(FA.actor_id)
+        FROM
+            film_actor AS FA
+        WHERE
+            FA.film_id = F.film_id
+    ) > 5;
+-- OR
+SELECT
+    title,
+    A_Count.number_of_actors
+FROM
+    film AS F
+INNER JOIN
+    (
+        SELECT
+            film_id,
+            COUNT(actor_id) AS number_of_actors
+        FROM
+            film_actor AS FA
+        GROUP BY
+            film_id
+        HAVING
+            COUNT(actor_id) > 5
+    ) AS A_Count ON F.film_id = A_Count.film_id
+    ORDER BY A_Count.number_of_actors;
+
+-- 20) Find the last names of actors who have appeared in movies longer than 170 minutes. (Use a subquery for film_id.)
+
+-- 21) Find movie titles in which no actor with the last name 'SMITH' has appeared.
+
+-- 22) Find the title of the movie that has the greatest number of actors. (Requires either LIMIT or MAX() in a subquery.)
+
+-- 23) Find the last names of actors who have acted in exactly one movie.
