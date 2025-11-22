@@ -179,11 +179,11 @@ JOIN
             actor_id
         HAVING
             COUNT(film_id) > 40
-    ) AS fa_count
+    ) AS FA_Count
 ON
-    A.actor_id = fa_count.actor_id
+    A.actor_id = FA_Count.actor_id
 ORDER BY
-    fa_count.film_count DESC;
+    FA_Count.film_count DESC;
 
 -- 14) Find the titles and lengths of movies whose length is greater than the average length of movies released in each year.
 SELECT
@@ -202,4 +202,55 @@ WHERE
     );
 
 -- 15) Use a subquery to calculate the number of films for each actor. Then, in the outer query, display the last name and the number of films for the 10 actors who have acted in the most films.
+SELECT
+    A.last_name,
+    FA_Count.film_count
+FROM
+    actor AS A
+JOIN
+    (
+        SELECT
+            actor_id,
+            COUNT(film_id) AS film_count
+        FROM
+            film_actor
+        GROUP BY
+            actor_id
+    ) AS FA_Count
+ON
+    A.actor_id = FA_Count.actor_id
+ORDER BY
+    FA_Count.film_count DESC
+LIMIT 10;
 
+-- Display the title of each film along with the total number of actors who appeared in that film, in a new column.
+SELECT
+    F.title,
+    ActorCounts.total_actors
+FROM
+    film AS F
+JOIN
+    (
+        SELECT
+            film_id,
+            COUNT(actor_id) AS total_actors
+        FROM
+            film_actor
+        GROUP BY
+            film_id
+    ) AS ActorCounts
+    ON F.film_id = ActorCounts.film_id
+-- OR
+SELECT
+    F.title,
+    COUNT(FA.actor_id) AS total_actors
+FROM
+    film AS F
+JOIN
+    film_actor AS FA ON F.film_id = FA.film_id
+GROUP BY
+    F.film_id, F.title;
+
+-- Show each actor's last name and the total number of films in which that actor has appeared.
+
+-- Display the title and rental rate of each film, and in a third column, include the average rental rate across all films (for comparison).
