@@ -295,7 +295,7 @@ SELECT
 FROM
     film;
 
--- 19) Find movie titles in which more than 20 actors have appeared. (Use a subquery in the FROM or WHERE clause.)
+-- 19) Find movie titles in which more than 5 actors have appeared.
 SELECT
     F.title,
     (
