@@ -521,3 +521,36 @@ WHERE
         );
 
 -- 25) For each rating, count the number of movies whose length is less than the average length of all movies.
+SELECT
+    rating,
+    COUNT(film_id)
+FROM
+    film
+WHERE
+    length <
+        (
+            SELECT
+                AVG(length)
+            FROM
+                film
+        )
+GROUP BY
+    rating;
+
+-- 26) Select movie titles where none of the actors have the last name 'DAVIS'.
+SELECT
+    F.title
+FROM
+    film AS F
+WHERE
+    F.film_id NOT IN
+    (
+        SELECT
+            FA.film_id
+        FROM
+            film_actor AS FA
+        INNER JOIN
+            actor AS A ON FA.actor_id = A.actor_id
+        WHERE
+            A.last_name = 'DAVIS'
+    );
