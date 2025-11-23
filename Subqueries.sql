@@ -6,7 +6,8 @@ FROM
     actor
 WHERE actor_id IN (SELECT actor_id FROM actor WHERE last_name = 'CHASE');
 
--- Simple version
+-- OR
+
 SELECT
     first_name,
     last_name
@@ -15,7 +16,8 @@ FROM
 WHERE
 last_name = 'CHASE';
 
--- Another version
+-- OR
+
 SELECT
     COUNT(actor_id) AS number_of_actors
 FROM
@@ -240,8 +242,10 @@ JOIN
             film_id
     ) AS ActorCounts
     ON F.film_id = ActorCounts.film_id
+
 -- OR
-SELECT
+
+    SELECT
     F.title,
     COUNT(FA.actor_id) AS total_actors
 FROM
@@ -269,7 +273,9 @@ JOIN
             actor_id
     ) AS FA_COUNT
     ON A.actor_id = FA_Count.actor_id;
+
 -- OR
+
 SELECT
     A.first_name,
     A.last_name,
@@ -317,7 +323,9 @@ WHERE
         WHERE
             FA.film_id = F.film_id
     ) > 5;
+
 -- OR
+
 SELECT
     title,
     A_Count.number_of_actors
@@ -354,7 +362,9 @@ WHERE
         WHERE
             length > 170
     );
+
 -- OR
+
 SELECT
     first_name,
     last_name,
@@ -392,7 +402,9 @@ WHERE
             WHERE
                 A.last_name = 'SMITH'
         );
+
 -- OR
+
 SELECT
     title
 FROM
@@ -409,7 +421,9 @@ WHERE
             WHERE
                 A.last_name != 'SMITH'
         );
+
 -- OR
+
 SELECT
     F.title
 FROM
@@ -428,6 +442,82 @@ WHERE
                 AND A.last_name = 'SMITH'
         );
 
--- 22) Find the title of the movie that has the greatest number of actors. (Requires either LIMIT or MAX() in a subquery.)
+-- 22) Find the title of the movie that has the greatest number of actors. (Movies with the highest number of unique actors.)
+SELECT
+    F.title,
+    COUNT(FA.actor_id) AS actor_count
+FROM
+    film AS F
+INNER JOIN
+    film_actor AS FA ON F.film_id = FA.film_id
+GROUP BY
+    F.film_id, F.title
+ORDER BY
+    COUNT(FA.actor_id) DESC
+LIMIT
+    1;
 
--- 23) Find the last names of actors who have acted in exactly one movie.
+-- OR
+
+SELECT
+    title
+FROM
+    film
+WHERE
+    film_id IN (
+        SELECT
+            film_id
+        FROM
+            film_actor
+        GROUP BY
+            film_id
+        HAVING
+            COUNT(actor_id) = (
+                SELECT
+                    MAX(actor_count)
+                FROM (
+                    SELECT
+                        COUNT(actor_id) AS actor_count
+                    FROM
+                        film_actor
+                    GROUP BY
+                        film_id
+                ) AS T
+            )
+    );
+-- 23) Find the first name and last names of actors who have acted in exactly one movie.
+-- ***
+SELECT
+    last_name,
+    first_name
+FROM
+    actor
+WHERE
+    actor_id IN (
+        SELECT
+            actor_id
+        FROM
+            film_actor
+        GROUP BY
+            actor_id
+        HAVING
+            COUNT(film_id) = 1
+    );
+
+-- 24) Find movie titles whose replacement cost is higher than that of every (ALL) movie with a 'G' rating.
+SELECT
+    title
+FROM
+    film
+WHERE
+    replacement_cost > ALL
+        (
+            SELECT
+                replacement_cost
+            FROM
+                film
+            WHERE
+                rating = 'G'
+        );
+
+-- 25) For each rating, count the number of movies whose length is less than the average length of all movies.
