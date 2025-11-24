@@ -141,3 +141,83 @@ WHERE
             FROM
                 film
         );
+
+-- 11) Display the title and length of each film. In a third column, calculate and show the ratio of each film's length to the average length of all films.
+-- WRONG WAY
+SELECT
+    title,
+    length,
+    (
+        SELECT
+            length / AVG(F.length)
+        FROM
+            film
+    )
+FROM
+    film;
+-- CORRECT WAY
+SELECT
+    title,
+    length,
+    length / 
+        (
+            SELECT
+                AVG(length)
+            FROM
+                film
+        ) AS length_raito_to_average
+FROM
+    film;
+
+-- 12) Select the title and replacement_cost of each film. In the third column, calculate the total replacement cost of all films. Then, round this total to the nearest integer using the ROUND() function and display it alongside each row.
+SELECT
+    title,
+    replacement_cost,
+    ROUND(
+        (
+            SELECT
+                SUM(replacement_cost)
+            FROM
+                film
+        )
+    ) AS rounded
+FROM
+    film;
+
+-- 13) Display the title of each film. In the second column, calculate the total number of films.
+        -- In the third column, divide 100 by this total count (**** to find each film’s percentage share—though it will be a constant value ****) and show the result.
+SELECT
+    title,
+    (
+        SELECT 
+            COUNT(film_id) 
+        FROM 
+            film
+    ) AS total_films,
+    100 / (
+        SELECT 
+            COUNT(film_id) 
+        FROM 
+            film
+    ) AS one_percent_share
+FROM
+    film;
+
+-- 14) Select the title of each film. In the second column, display the last_update date of the film with the shortest length. (Hint: you’ll need a subquery and a WHERE clause to find the film with the minimum length.)
+SELECT 
+    f.title,
+    (SELECT last_update 
+     FROM film 
+     ORDER BY length ASC 
+     LIMIT 1) AS shortest_film_last_update
+FROM film AS f;
+
+-- 15) Display the title and rental_rate of each film. In the third column, calculate and show the difference between each film’s rental rate and the cheapest (MIN) rental rate in the table.
+
+-- 16) Display the title and length of each film. In the third column, find the maximum film length, divide it by 60, and then use the CEIL() function to round up to the nearest integer to display the maximum film duration in hours.
+
+-- 17) Display the title and replacement_cost of each film. In the third column, calculate the total (SUM) replacement cost of all films, then compute and display the natural logarithm (LOG()) of this sum.
+
+-- 18) Display the title and rental_rate of each film. In the third column, calculate and show the sine (SIN()) of the rental rate of the film with the highest (MAX) rental rate.
+
+-- 19) Display the first name and last name of each actor. In the third column, calculate the total number of actors, then compute and display the square root (SQRT()) of this total count.
