@@ -554,3 +554,17 @@ WHERE
         WHERE
             A.last_name = 'DAVIS'
     );
+
+-- 27) Find languages for which no movies have been recorded.
+ SELECT
+    name
+FROM
+    language
+ WHERE
+    language_id NOT IN
+        (
+            SELECT
+                DISTINCT language_id
+            FROM
+                film
+        );
