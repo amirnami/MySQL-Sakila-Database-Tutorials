@@ -205,18 +205,67 @@ FROM
 
 -- 14) Select the title of each film. In the second column, display the last_update date of the film with the shortest length. (Hint: you’ll need a subquery and a WHERE clause to find the film with the minimum length.)
 SELECT 
-    f.title,
-    (SELECT last_update 
-     FROM film 
-     ORDER BY length ASC 
-     LIMIT 1) AS shortest_film_last_update
-FROM film AS f;
+    title,
+    last_update,
+    (
+        SELECT
+            last_update 
+        FROM
+            film 
+        ORDER BY
+            length ASC 
+        LIMIT
+            1
+     ) AS shortest_film_last_update
+FROM film;
+
+-- for confirm last update is 02/15/2006
+SELECT
+    DISTINCT last_update
+FROM
+    film;
 
 -- 15) Display the title and rental_rate of each film. In the third column, calculate and show the difference between each film’s rental rate and the cheapest (MIN) rental rate in the table.
+-- **** GOOOOOOOOOOOOOOOOOOOOOOOOOD FOR VIDEO
+SELECT
+    title,
+    rental_rate,
+    rental_rate - 
+    (
+        SELECT
+            MIN(rental_rate)
+        FROM
+            film
+    ) AS difference_from_minـrate
+FROM
+    film;
 
--- 16) Display the title and length of each film. In the third column, find the maximum film length, divide it by 60, and then use the CEIL() function to round up to the nearest integer to display the maximum film duration in hours.
+-- 16) Display the title and length of each film. In the third column, find the maximum film length, divide it by 60,
+        -- and then use the CEIL() function to round up to the nearest integer to display the maximum film duration in hours.
+SELECT
+    title,
+    length,
+    (
+        SELECT
+            CEIL(MAX(length) / 60)
+        FROM
+            film
+    ) AS max_length_hours_ceiled
+FROM
+    film;
 
 -- 17) Display the title and replacement_cost of each film. In the third column, calculate the total (SUM) replacement cost of all films, then compute and display the natural logarithm (LOG()) of this sum.
+SELECT
+    title,
+    replacement_cost,
+    (
+        SELECT
+            LOG(SUM(replacement_cost))
+        FROM
+            film
+    ) AS log_of_total_replacement_cost
+FROM
+    film;
 
 -- 18) Display the title and rental_rate of each film. In the third column, calculate and show the sine (SIN()) of the rental rate of the film with the highest (MAX) rental rate.
 
