@@ -556,15 +556,15 @@ WHERE
     );
 
 -- 27) Find languages for which no movies have been recorded.
- SELECT
+SELECT
     name
 FROM
     language
- WHERE
-    language_id NOT IN
-        (
-            SELECT
-                DISTINCT language_id
-            FROM
-                film
-        );
+WHERE
+    language_id NOT IN 
+    (
+        SELECT
+            DISTINCT language_id
+        FROM
+            film
+    );
