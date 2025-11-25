@@ -206,3 +206,17 @@ GROUP BY
     rating
 HAVING
    COUNT(film_id) > 150;
+
+-- 22) Determine the language that has the largest number of associated films in the database. The result should display the language name and the total count of films.
+SELECT
+    l.name AS language_name,
+    COUNT(f.film_id) AS film_count
+FROM
+    language AS l
+JOIN
+    film AS f ON l.language_id = f.language_id
+GROUP BY
+    l.language_id, l.name
+ORDER BY
+    film_count DESC
+LIMIT 1;
