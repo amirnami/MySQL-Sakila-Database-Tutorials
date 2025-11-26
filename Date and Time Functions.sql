@@ -116,3 +116,66 @@ SELECT
     TIMEDIFF('08:00:00', last_update) AS time_difference_from_8am
 FROM
     actor;
+
+-- 11) Find all actors whose `last_update` was in the year 2020.
+SELECT
+    *
+FROM
+    actor
+WHERE
+    YEAR(last_update) =  2020;
+
+-- 12) Select the titles of films that were updated in November (month 11).
+SELECT
+    title
+FROM
+    film
+WHERE
+    MONTH(last_update) = 11;
+
+-- OR
+
+SELECT
+    title
+FROM
+    film
+WHERE
+    MONTHNAME(last_update) = 'November';
+
+--13) Find the `last_update` values of rows in the `film_actor` table that were updated exactly on a Monday. (Note: Monday corresponds to `DAYOFWEEK` value 2.)
+SELECT
+    film_id,
+    actor_id
+FROM
+    film_actor
+WHERE
+    DAYOFWEEK(last_update) = 2; -- DAYOFWEEK(last_update) = 4 
+
+--14) Find actors whose update time (hour) was less than 12.
+SELECT
+    first_name,
+    last_name
+FROM
+    actor
+WHERE
+    HOUR(last_update) < 12;
+
+--15) Find films whose update month was 1, 2, or 3.
+SELECT
+    title,
+    MONTHNAME(last_update) AS month_name
+FROM
+    film
+WHERE
+    MONTH(last_update) IN (1, 2, 3);
+
+-- 16) Calculate the average difference in days (using DATEDIFF) between the earliest and latest update dates in the actor table.
+
+-- 17) Find the day of the week (using DAYNAME) with the highest number of updates in the film table. (This requires GROUP BY, ORDER BY, and LIMIT.)
+
+-- 18) Display the oldest (MIN) and newest (MAX) update dates from the film_actor table in two separate columns.
+
+-- 19) Identify the hours (using HOUR) during which more than 50 rows in the film table were updated. (This requires GROUP BY and HAVING.)
+
+-- 20) Select actors’ first and last names, and format their last_update date to show how long ago it was relative to today (e.g., "4 years ago").
+        -- (Hint: This is a challenging exercise requiring functions such as TIMESTAMPDIFF or DATE_FORMAT, along with string concatenation.)
