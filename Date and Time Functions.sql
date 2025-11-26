@@ -80,4 +80,39 @@ FROM
 GROUP BY
     DAYNAME(last_update);
 
--- 7) 
+-- 7) Display, for each actor, the current update date (`last_update`) along with a new column showing the date one week after that date. (Use `DATE_ADD`.)
+SELECT
+    last_update,
+    DATE_ADD(last_update, INTERVAL 7 DAY) AS next_week_date
+FROM
+    actor;
+
+-- 8) For each film, display its update date (`last_update`) along with a new column showing the date three months before that date. (Use `DATE_SUB`.)
+SELECT
+    last_update,
+    DATE_SUB(last_update, INTERVAL 90 DAY) AS three_months_ago
+FROM
+    actor;
+
+-- OR
+
+-- BETTER AND CORRECT WAY
+SELECT
+    last_update,
+    DATE_SUB(last_update, INTERVAL 3 MONTH) AS three_months_ago
+FROM
+    actor;
+
+-- 9) Assume today’s date is 2006-05-10. Calculate the number of days between each actor’s `last_update` and this assumed date. (Use `DATEDIFF`.)
+SELECT
+    last_update,
+    DATEDIFF('2006-05-10', last_update) AS days_difference_to_2006
+FROM
+    actor;
+
+-- 10) Assume the reference time is 08:00:00. For each row in the `film` table, calculate the time difference between the `last_update` time and this reference time. (Use `TIMEDIFF`.)
+SELECT
+    last_update,
+    TIMEDIFF('08:00:00', last_update) AS time_difference_from_8am
+FROM
+    actor;
