@@ -211,8 +211,21 @@ HAVING
     );
 
 -- 18) Display the oldest (MIN) and newest (MAX) update dates from the film_actor table in two separate columns.
+SELECT
+    MIN(last_update),
+    MAX(last_update)
+FROM
+    film_actor;
 
 -- 19) Identify the hours (using HOUR) during which more than 50 rows in the film table were updated. (This requires GROUP BY and HAVING.)
+SELECT
+    HOUR(last_update) AS hour
+FROM
+    film
+GROUP BY
+    hour
+HAVING
+    COUNT(hour) > 50;
 
 -- 20) Select actors’ first and last names, and format their last_update date to show how long ago it was relative to today (e.g., "4 years ago").
         -- (Hint: This is a challenging exercise requiring functions such as TIMESTAMPDIFF or DATE_FORMAT, along with string concatenation.)
