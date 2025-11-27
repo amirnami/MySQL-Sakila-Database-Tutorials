@@ -170,8 +170,28 @@ WHERE
     MONTH(last_update) IN (1, 2, 3);
 
 -- 16) Calculate the average difference in days (using DATEDIFF) between the earliest and latest update dates in the actor table.
+SELECT
+    -- محاسبه مستقیم اختلاف روز بین جدیدترین و قدیمی‌ترین تاریخ به‌روزرسانی
+    DATEDIFF(MAX(last_update), MIN(last_update)) AS total_days_difference
+FROM
+    actor;
+
+SELECT
+    AVG(DATEDIFF(last_update, (SELECT MIN(last_update) FROM actor))) AS average_difference_from_min_date
+FROM
+    actor;
 
 -- 17) Find the day of the week (using DAYNAME) with the highest number of updates in the film table. (This requires GROUP BY, ORDER BY, and LIMIT.)
+ SELECT
+    DAYNAME(last_update) AS day_of_week_name,
+    COUNT(last_update) AS update_count
+FROM
+    film
+GROUP BY
+    day_of_week_name
+ORDER BY
+    update_count DESC
+LIMIT 1;
 
 -- 18) Display the oldest (MIN) and newest (MAX) update dates from the film_actor table in two separate columns.
 
