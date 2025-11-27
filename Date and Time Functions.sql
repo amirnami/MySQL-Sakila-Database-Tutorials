@@ -193,6 +193,23 @@ ORDER BY
     update_count DESC
 LIMIT 1;
 
+-- OR
+
+SELECT
+    DAYNAME(last_update) AS day_of_week_name
+FROM
+    film
+GROUP BY
+    day_of_week_name
+HAVING
+    COUNT(last_update) = 
+    (
+        SELECT 
+            MAX(T.update_count)
+        FROM 
+            (SELECT COUNT(last_update) AS update_count FROM film GROUP BY DAYOFWEEK(last_update)) AS T 
+    );
+
 -- 18) Display the oldest (MIN) and newest (MAX) update dates from the film_actor table in two separate columns.
 
 -- 19) Identify the hours (using HOUR) during which more than 50 rows in the film table were updated. (This requires GROUP BY and HAVING.)
